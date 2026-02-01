@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For AHLIYA 🌸</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:#ffd6e8;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:3;
+}
+
+h1{
+    color:#5a2a44;
+    font-size:38px;
+    line-height:1.4;
+}
+
+button{
+    padding:12px 32px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+#yes{background:#ff6fa5;color:white;}
+#no{background:#999;color:white;}
+
+#ground{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:120px;
+    background:#7b4a2e;
+    display:none;
+}
+
+.seed{
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:#4b2e1e;
+    border-radius:50%;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    animation:fall 2s forwards;
+}
+
+@keyframes fall{
+    to{top:calc(100% - 120px);}
+}
+
+.tree{
+    position:absolute;
+    bottom:120px;
+    left:50%;
+    transform:translateX(-50%);
+    width:10px;
+    height:0;
+    background:#5b3a29;
+    animation:grow 3s forwards;
+}
+
+@keyframes grow{
+    to{height:200px;}
+}
+
+.blossom{
+    position:absolute;
+    width:22px;
+    height:22px;
+    background:pink;
+    border-radius:50%;
+    animation:bloom 1.5s forwards;
+}
+
+@keyframes bloom{
+    from{transform:scale(0);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+/* falling petals */
+.petal{
+    position:absolute;
+    top:-20px;
+    width:14px;
+    height:14px;
+    background:#ffb7d5;
+    border-radius:50%;
+    animation:petalFall linear infinite;
+}
+
+@keyframes petalFall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Quran Ayah */
+.ayah{
+    position:absolute;
+    top:18%;
+    width:100%;
+    text-align:center;
+    font-size:34px;
+    color:#6a1b4d;
+    font-family:'Amiri', serif;
+    opacity:0;
+    animation:fadeIn 4s forwards;
+    animation-delay:6s;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="center" id="ui">
+    <h1>
+        Welcome my dear <br>
+        <b>AHLIYA</b><br>
+        Do you happy?
+    </h1>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+</div>
+
+<div id="ground"></div>
+
+<div class="ayah">
+    ٱلطَّيِّبَـٰتُ لِلطَّيِّبِينَ<br>
+    وَٱلطَّيِّبُونَ لِلطَّيِّبَـٰتِ
+</div>
+
+<script>
+const yes=document.getElementById("yes");
+const ui=document.getElementById("ui");
+const ground=document.getElementById("ground");
+
+yes.onclick=()=>{
+    ui.style.display="none";
+    ground.style.display="block";
+
+    const seed=document.createElement("div");
+    seed.className="seed";
+    document.body.appendChild(seed);
+
+    setTimeout(()=>{
+        seed.remove();
+
+        const tree=document.createElement("div");
+        tree.className="tree";
+        document.body.appendChild(tree);
+
+        setTimeout(()=>{
+            for(let i=0;i<18;i++){
+                const flower=document.createElement("div");
+                flower.className="blossom";
+                flower.style.left=50+(Math.random()*160-80)+"px";
+                flower.style.bottom=220+Math.random()*120+"px";
+                document.body.appendChild(flower);
+            }
+        },3000);
+
+        setInterval(()=>{
+            const petal=document.createElement("div");
+            petal.className="petal";
+            petal.style.left=Math.random()*100+"vw";
+            petal.style.animationDuration=6+Math.random()*6+"s";
+            document.body.appendChild(petal);
+            setTimeout(()=>petal.remove(),12000);
+        },500);
+
+    },2000);
+};
+</script>
+
+</body>
+</html>
